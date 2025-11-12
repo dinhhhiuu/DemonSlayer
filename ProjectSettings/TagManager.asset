@@ -11,8 +11,8 @@ TagManager:
   - Ground
   - Water
   - UI
-  - 
-  - 
+  - Enemies
+  - Knight
   - 
   - 
   - 
@@ -40,6 +40,18 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 2457392569
+    locked: 0
+  - name: Ground
+    uniqueID: 3095129839
+    locked: 0
+  - name: ForeGround
+    uniqueID: 4053478137
+    locked: 0
+  - name: Kinght
+    uniqueID: 578031871
     locked: 0
   m_RenderingLayers:
   - Default

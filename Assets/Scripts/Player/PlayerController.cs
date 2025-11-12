@@ -15,11 +15,28 @@ public class PlayerController : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     [SerializeField] Transform groundCheck;
 
-    private float horizontal;
-    private bool isAttacking;
-    private bool isDefending;
-    private bool facingRight = true; 
+    [Header("Health")]
+    public int maxHealth = 100;
+    public int currentHealth;
+    public HealthBar healthBar; 
 
+    private float horizontal;
+    private bool facingRight = true;
+
+    void Start() {
+        currentHealth = maxHealth;
+        healthBar.SetMaxHealth(maxHealth);
+    } 
+
+    public void takeDamage(int damage) {
+        currentHealth -= damage;
+        healthBar.SetHealth(currentHealth);
+        // if (currentHealth <= 0) {
+        //     Die();
+        // }
+    }
+
+    // Move
     private void FixedUpdate()
     {
         rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
@@ -49,7 +66,6 @@ public class PlayerController : MonoBehaviour
     public void Defend(InputAction.CallbackContext context) { 
         if (context.performed)
         {
-            isDefending = true;
             animator.SetTrigger("Defend");
         }
     }
@@ -65,22 +81,11 @@ public class PlayerController : MonoBehaviour
         );
     }
 
-    // Hàm này được gọi bởi Animation Event cuối clip Defend
-    public void EndDefend()
-    {
-        isDefending = false;
-
-        // Quay về Idle ngay khi hết defend
-        animator.ResetTrigger("Defend");
-        animator.SetFloat("Speed", 0);
-    }
-
-    // Hàm lật hướng nhân vật
     private void Flip()
     {
         facingRight = !facingRight;
         Vector3 scale = transform.localScale;
-        scale.x *= -1; // Đổi hướng
+        scale.x *= -1;
         transform.localScale = scale;
     }
     #endregion
