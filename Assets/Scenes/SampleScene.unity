@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &29778898
 Animator:
   serializedVersion: 7
@@ -686,7 +686,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &941548816
 Animator:
   serializedVersion: 7
@@ -1642,7 +1642,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &1135327221
 Animator:
   serializedVersion: 7
@@ -7924,9 +7924,9 @@ GameObject:
   - component: {fileID: 1708643003}
   - component: {fileID: 1708643009}
   - component: {fileID: 1708643008}
-  - component: {fileID: 1708643007}
   - component: {fileID: 1708643006}
-  m_Layer: 0
+  - component: {fileID: 1708643010}
+  m_Layer: 6
   m_Name: Bat
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8046,22 +8046,6 @@ MonoBehaviour:
   attackMask:
     serializedVersion: 2
     m_Bits: 128
---- !u!114 &1708643007
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1708643002}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c38d97fc9c8428946bcbe2fda01c6aed, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  animator: {fileID: 1708643003}
-  maxHealth: 100
-  player: {fileID: 1823795504}
-  isFlipped: 0
 --- !u!61 &1708643008
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8135,6 +8119,22 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &1708643010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708643002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87a273475db5fda44a3d7644fe7ec3d4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bat
+  animator: {fileID: 1708643003}
+  maxHealth: 100
+  player: {fileID: 1823795504}
+  isFlipped: 0
 --- !u!1 &1823795500
 GameObject:
   m_ObjectHideFlags: 0
@@ -8502,7 +8502,7 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
-  attackRange: 0.91
+  attackRange: 1
   attackDamage: 10
   attackRate: 2
   canReceiveInput: 1
@@ -8784,6 +8784,57 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1 &2137464947
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2137464949}
+  - component: {fileID: 2137464948}
+  m_Layer: 0
+  m_Name: PoolForbat
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2137464948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137464947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4270f94fad8317d44ae6f759ba7ff481, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoolToAttack
+  poolToAttack:
+  - {fileID: 1708643002}
+  KnightMask:
+    serializedVersion: 2
+    m_Bits: 128
+  attackOffset: {x: 0, y: 0, z: 0}
+  attackRange: 6
+--- !u!4 &2137464949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2137464947}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.75415, y: 0.75095, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -8798,3 +8849,4 @@ SceneRoots:
   - {fileID: 896599281}
   - {fileID: 1401717439}
   - {fileID: 1853283121}
+  - {fileID: 2137464949}

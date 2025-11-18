@@ -7,7 +7,7 @@ public class BatFly : StateMachineBehaviour
 
     Transform player;
     Rigidbody2D rb;
-    Enemy enemy;
+    Bat bat;
 
     private bool isAttack = false;
 
@@ -16,26 +16,28 @@ public class BatFly : StateMachineBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player").transform;
         rb = animator.GetComponent<Rigidbody2D>();
-        enemy = animator.GetComponent<Enemy>();
+        bat = animator.GetComponent<Bat>();
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
     override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        enemy.LookAtPlayer();
-        Vector2 target = new Vector2(player.position.x, player.position.y);
-        Vector2 newPos = Vector2.MoveTowards(rb.position, target, speed * Time.fixedDeltaTime);
-        rb.MovePosition(newPos); 
+        if (bat.getAttack()) {
+            bat.LookAtPlayer();
+            Vector2 target = new Vector2(player.position.x, player.position.y);
+            Vector2 newPos = Vector2.MoveTowards(rb.position, target, speed * Time.fixedDeltaTime);
+            rb.MovePosition(newPos); 
 
-        if (Vector2.Distance(player.position, rb.position) <= attackRange) {
-            animator.SetTrigger("Attack");
-            isAttack = true;
-        }
+            if (Vector2.Distance(player.position, rb.position) <= attackRange) {
+                animator.SetTrigger("Attack");
+                isAttack = true;
+            }
 
-        if (isAttack) {
-            avoidPlayer();
-            if (Vector2.Distance(player.position, rb.position) > attackRange + 4f) {
-                isAttack = false;
+            if (isAttack) {
+                avoidPlayer();
+                if (Vector2.Distance(player.position, rb.position) > attackRange + 4f) {
+                    isAttack = false;
+                }
             }
         }
     }

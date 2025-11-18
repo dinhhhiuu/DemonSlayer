@@ -58,6 +58,11 @@ public class CombatManager : MonoBehaviour
             {
                 e.takeDamage(attackDamage);
             }
+            Bat b = enemy.GetComponent<Bat>();
+            if (b != null)
+            {
+                b.takeDamage(attackDamage);
+            }
         }
     }
 
