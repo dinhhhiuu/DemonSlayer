@@ -1,7 +1,6 @@
 using UnityEngine;
 
-public class BorneRun : StateMachineBehaviour
-{
+public class BorneRun : StateMachineBehaviour {
 
    public float speed = 2.5f;
    public float attackRange = 1f;
@@ -11,16 +10,14 @@ public class BorneRun : StateMachineBehaviour
    Enemy enemy;
 
    // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
-   override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-   {
+   override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
       player = GameObject.FindGameObjectWithTag("Player").transform;
       rb = animator.GetComponent<Rigidbody2D>();
       enemy = animator.GetComponent<Enemy>();
    }
 
    // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
-   override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-   {
+   override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
       enemy.LookAtPlayer();
       Vector2 target = new Vector2(player.position.x, rb.position.y);
       Vector2 newPos = Vector2.MoveTowards(rb.position, target, speed * Time.fixedDeltaTime);
@@ -32,8 +29,7 @@ public class BorneRun : StateMachineBehaviour
    }
 
    // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
-   override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-   {
+   override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
       animator.ResetTrigger("Attack");
    }
 }

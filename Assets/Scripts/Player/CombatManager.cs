@@ -53,15 +53,21 @@ public class CombatManager : MonoBehaviour
         foreach (Collider2D enemy in hitEnemies)
         {
             // Kiểm tra có component Enemy không
-            Enemy e = enemy.GetComponent<Enemy>();
-            if (e != null)
+            // Enemy e = enemy.GetComponent<Enemy>();
+            // if (e != null)
+            // {
+            //     e.takeDamage(attackDamage);
+            // }
+            // Bat b = enemy.GetComponent<Bat>();
+            // if (b != null)
+            // {
+            //     b.takeDamage(attackDamage);
+            // }
+            EnemyBase eb = enemy.GetComponent<EnemyBase>();
+            if (eb != null)
             {
-                e.takeDamage(attackDamage);
-            }
-            Bat b = enemy.GetComponent<Bat>();
-            if (b != null)
-            {
-                b.takeDamage(attackDamage);
+                eb.takeDamage(attackDamage);
+                Debug.Log("Player hit enemy: " + enemy.name);
             }
         }
     }

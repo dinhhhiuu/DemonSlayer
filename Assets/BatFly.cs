@@ -1,7 +1,6 @@
 using UnityEngine;
 
-public class BatFly : StateMachineBehaviour
-{
+public class BatFly : StateMachineBehaviour {
     public float speed = 5f;
     public float attackRange = 1f;
 
@@ -12,18 +11,15 @@ public class BatFly : StateMachineBehaviour
     private bool isAttack = false;
 
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
-    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
+    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
         player = GameObject.FindGameObjectWithTag("Player").transform;
         rb = animator.GetComponent<Rigidbody2D>();
         bat = animator.GetComponent<Bat>();
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
-    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
-        if (bat.getAttack()) {
-            bat.LookAtPlayer();
+    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
+        if (bat.GetAttack() && !(bat.IsDead())) {
             Vector2 target = new Vector2(player.position.x, player.position.y);
             Vector2 newPos = Vector2.MoveTowards(rb.position, target, speed * Time.fixedDeltaTime);
             rb.MovePosition(newPos); 
@@ -43,8 +39,7 @@ public class BatFly : StateMachineBehaviour
     }
 
     // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
-    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
+    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex) {
         animator.ResetTrigger("Attack");
     }
 
